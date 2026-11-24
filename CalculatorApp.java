@@ -4,22 +4,38 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.control.Label;
+import javafx.event.EventHandler;
+import javafx.event.ActionEvent;
+
 public class CalculatorApp extends Application 
 {
     String selectedOperator = "+";
+
     @Override
     public void start(Stage primaryStage)
     {
-        // TextFields for input and output
-        TextField numText1 = new TextField();
-        numText1.setPromptText("Enter first number");
-
-        TextField numText2 = new TextField();
-        numText2.setPromptText("Enter second number");
-
         TextField numResult = new TextField();
         numResult.setEditable(false);
         numResult.setPromptText("Result");
+
+        //Buttons for numbers 0-9
+        Button b0 = new Button("0");
+        Button b1 = new Button("1");
+        Button b2 = new Button("2");
+        Button b3 = new Button("3");
+        Button b4 = new Button("4");
+        Button b5 = new Button("5");
+        Button b6 = new Button("6");
+        Button b7 = new Button("7");
+        Button b8 = new Button("8");
+        Button b9 = new Button("9");
+
+        // Number button event handlers
+
+
 
         // Buttons for addition, subtraction, multiplication, and division
         Button addButton = new Button("+");
@@ -27,70 +43,72 @@ public class CalculatorApp extends Application
         Button mulButton = new Button("*");
         Button divButton = new Button("/");
         Button clearButton = new Button("C");
-        Button sumButton = new Button("Calculate");
+        Button sumButton = new Button("=");
 
         // Operator button event handlers
         addButton.setOnAction(event -> {
             selectedOperator = "+";
-            numResult.setText("Selected: +");
+            numResult.setText("+");
         });
 
         subButton.setOnAction(event -> {
             selectedOperator = "-";
-            numResult.setText("Selected: -");
+            numResult.setText("-");
         });
 
         mulButton.setOnAction(event -> {
             selectedOperator = "*";
-            numResult.setText("Selected: *");
+            numResult.setText("*");
         });
 
         divButton.setOnAction(event -> {
             selectedOperator = "/";
-            numResult.setText("Selected: /");
+            numResult.setText("/");
         });
 
         // Clear button event handler
         clearButton.setOnAction(event -> {
-            numText1.clear();
-            numText2.clear();
             numResult.clear();
             selectedOperator = "+";
         });
 
+        //gridpane layout
+        GridPane gp = new GridPane();
+        //row 0
+        gp.add(b7,0,0);
+        gp.add(b8,1,0);
+        gp.add(b9,2,0);
+        gp.add(divButton,3,0);
+        //row 1
+        gp.add(b4,0,1);
+        gp.add(b5,1,1);
+        gp.add(b6,2,1);
+        gp.add(mulButton,3,1);
+        //row 2
+        gp.add(b1,0,2);
+        gp.add(b2,1,2);
+        gp.add(b3,2,2);
+        gp.add(subButton,3,2);
+        //row 3
+        gp.add(clearButton,0,3);
+        gp.add(b0,1,3);
+        gp.add(sumButton,2,3);
+        gp.add(addButton,3,3);
+
         // Calculate button mechanics
         sumButton.setOnAction(event -> {
-            try {
-                double num1 = Double.parseDouble(numText1.getText());
-                double num2 = Double.parseDouble(numText2.getText());
-                double result = 0;
-
-                if (selectedOperator.equals("+")) 
-                {result = num1 + num2;} 
-                else if (selectedOperator.equals("-")) 
-                {result = num1 - num2;} 
-                else if (selectedOperator.equals("*")) 
-                {result = num1 * num2;} 
-                else if (selectedOperator.equals("/")) 
-                {
-                    
-                    if (num2 == 0) 
-                    {
-                        numResult.setText("Cannot divide by zero!");
-                        return;
-                    }
-                    result = num1 / num2;
-                }
-                numResult.setText(String.valueOf(result));
+            try 
+            {
+                
             } 
             
             catch (NumberFormatException e) 
             {numResult.setText("Invalid input!");}
         });
 
-        VBox vbox = new VBox(15, numText1, numText2, addButton, subButton, mulButton, divButton, clearButton, sumButton, numResult);
+        VBox vbox = new VBox(20,numResult,gp);
 
-        Scene scene = new Scene(vbox, 400, 400);
+        Scene scene = new Scene(vbox, 250, 250);
         primaryStage.setScene(scene);
         primaryStage.setTitle("CalculatorApp");
         primaryStage.show();
