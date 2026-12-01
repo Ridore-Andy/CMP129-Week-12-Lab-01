@@ -26,13 +26,13 @@ Tool: GitHub Copilot
 
 Describe what you asked the AI tool to help you understand or troubleshoot.
 
-Response: I asked the ai to help me add buttons that change the operation.
+Response: I asked the ai to help me add event handlers to the buttons
 
 ## How I Used the Assistance
 
 Explain which suggestions you used, changed, or rejected. Do not paste an entire AI conversation.
 
-Response: I had trouble converting the selectedOperator to a boolean so it suggested to add .equals.
+Response: I had trouble converting and storing the buttons pressed so a fix that was suggested was to add already existing variables to store them in.
 
 ## Testing and Verification
 
@@ -44,7 +44,7 @@ Response: The code did not mess up when I ran it.
 
 Describe one concept or programming skill you understand better after completing the lab.
 
-Response: Adding buttons
+Response: Adding event handlers
 
 ## Summary
 
