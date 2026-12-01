@@ -5,14 +5,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.control.Label;
-import javafx.event.EventHandler;
-import javafx.event.ActionEvent;
 
 public class CalculatorApp extends Application 
 {
     String selectedOperator = "+";
+    double firstNumber = 0;
+    boolean clearOnNextDigit = false;
 
     @Override
     public void start(Stage primaryStage)
@@ -34,8 +32,19 @@ public class CalculatorApp extends Application
         Button b9 = new Button("9");
 
         // Number button event handlers
-
-
+        Button[] numButtons = {b0,b1,b2,b3,b4,b5,b6,b7,b8,b9};
+        for(int i=0; i<numButtons.length; i++)
+        {
+            Button bNum = numButtons[i];
+            bNum.setOnAction(event ->{
+                if(clearOnNextDigit)
+                {
+                    numResult.clear();
+                    clearOnNextDigit = false;
+                }
+                numResult.setText(numResult.getText()+bNum.getText());
+            });
+        }
 
         // Buttons for addition, subtraction, multiplication, and division
         Button addButton = new Button("+");
@@ -47,21 +56,29 @@ public class CalculatorApp extends Application
 
         // Operator button event handlers
         addButton.setOnAction(event -> {
+            firstNumber = Double.parseDouble(numResult.getText());
+            clearOnNextDigit = true;
             selectedOperator = "+";
             numResult.setText("+");
         });
 
         subButton.setOnAction(event -> {
+            firstNumber = Double.parseDouble(numResult.getText());
+            clearOnNextDigit = true;
             selectedOperator = "-";
             numResult.setText("-");
         });
 
         mulButton.setOnAction(event -> {
+            firstNumber = Double.parseDouble(numResult.getText());
+            clearOnNextDigit = true;
             selectedOperator = "*";
             numResult.setText("*");
         });
 
         divButton.setOnAction(event -> {
+            firstNumber = Double.parseDouble(numResult.getText());
+            clearOnNextDigit = true;
             selectedOperator = "/";
             numResult.setText("/");
         });
@@ -70,6 +87,8 @@ public class CalculatorApp extends Application
         clearButton.setOnAction(event -> {
             numResult.clear();
             selectedOperator = "+";
+            firstNumber = 0;
+            clearOnNextDigit = false;
         });
 
         //gridpane layout
@@ -99,7 +118,25 @@ public class CalculatorApp extends Application
         sumButton.setOnAction(event -> {
             try 
             {
-                
+                double secondNumber = Double.parseDouble(numResult.getText());
+                double result = 0;
+
+                if (selectedOperator.equals("+")) {
+                    result = firstNumber + secondNumber;
+                } else if (selectedOperator.equals("-")) {
+                    result = firstNumber - secondNumber;
+                } else if (selectedOperator.equals("*")) {
+                    result = firstNumber * secondNumber;
+                } else if (selectedOperator.equals("/")) {
+                    if (secondNumber == 0) {
+                        numResult.setText("Invalid input!");
+                        return;
+                    }
+                    result = firstNumber / secondNumber;
+                }
+
+                numResult.setText(String.valueOf(result));
+                clearOnNextDigit = true;
             } 
             
             catch (NumberFormatException e) 
