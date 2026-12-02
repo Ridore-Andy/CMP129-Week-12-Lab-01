@@ -121,14 +121,16 @@ public class CalculatorApp extends Application
                 double secondNumber = Double.parseDouble(numResult.getText());
                 double result = 0;
 
-                if (selectedOperator.equals("+")) {
-                    result = firstNumber + secondNumber;
-                } else if (selectedOperator.equals("-")) {
-                    result = firstNumber - secondNumber;
-                } else if (selectedOperator.equals("*")) {
-                    result = firstNumber * secondNumber;
-                } else if (selectedOperator.equals("/")) {
-                    if (secondNumber == 0) {
+                if (selectedOperator.equals("+")) 
+                {result = firstNumber + secondNumber;} 
+                else if (selectedOperator.equals("-")) 
+                {result = firstNumber - secondNumber;} 
+                else if (selectedOperator.equals("*")) 
+                {result = firstNumber * secondNumber;} 
+                else if (selectedOperator.equals("/")) 
+                {
+                    if (secondNumber == 0) 
+                    {
                         numResult.setText("Invalid input!");
                         return;
                     }
